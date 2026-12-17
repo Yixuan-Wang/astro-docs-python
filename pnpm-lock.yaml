@@ -205,6 +205,9 @@ importers:
       starlight-pydocs:
         specifier: github:Yixuan-Wang/starlight-pydocs#main&path:packages/starlight-pydocs
         version: https://codeload.github.com/Yixuan-Wang/starlight-pydocs/tar.gz/94acdead557dfbc7996426da1a3fc45cc750db57#path:packages/starlight-pydocs(@astrojs/starlight@0.42.10(astro@7.4.7(@types/node@24.19.2)(yaml@2.9.1)))(astro@7.4.7(@types/node@24.19.2)(yaml@2.9.1))
+      starlight-sidebar-topics:
+        specifier: ^0.9.0
+        version: 0.9.0(@astrojs/starlight@0.42.10(astro@7.4.7(@types/node@24.19.2)(yaml@2.9.1)))(astro@7.4.7(@types/node@24.19.2)(yaml@2.9.1))
     devDependencies:
       vite:
         specifier: npm:@voidzero-dev/vite-plus-core@1.5.0
@@ -2419,6 +2422,13 @@ packages:
         optional: true
       '@astrojs/starlight':
         optional: true
+
+  starlight-sidebar-topics@0.9.0:
+    resolution: {integrity: sha512-xFwMAAtTVyqsO5DZ8Ldk0vN+2QoPdtjtDi8fbrzvQATIJvIvfaBLL9JzfXAjNHI9vMkj35VMWMd8tTICeO6RIA==}
+    engines: {node: '>=22.12.0'}
+    peerDependencies:
+      '@astrojs/starlight': '>=0.42.0'
+      astro: ^7.2.10
 
   std-env@4.3.0:
     resolution: {integrity: sha512-OtU/EgQ1kIm5KwqQpBC6ZEMXrZRui11w8zgfTWp8cdO9B8OaPsbA8bTHO2P+HNo1VlUTGMVBwPhydu6poeXiag==}
@@ -5042,6 +5052,12 @@ snapshots:
       simple-icons: 16.41.0
     optionalDependencies:
       '@astrojs/starlight': 0.42.10(astro@7.4.7(@types/node@24.19.2)(yaml@2.9.1))
+
+  starlight-sidebar-topics@0.9.0(@astrojs/starlight@0.42.10(astro@7.4.7(@types/node@24.19.2)(yaml@2.9.1)))(astro@7.4.7(@types/node@24.19.2)(yaml@2.9.1)):
+    dependencies:
+      '@astrojs/starlight': 0.42.10(astro@7.4.7(@types/node@24.19.2)(yaml@2.9.1))
+      astro: 7.4.7(@types/node@24.19.2)(yaml@2.9.1)
+      picomatch: 4.0.7
 
   std-env@4.3.0: {}
 

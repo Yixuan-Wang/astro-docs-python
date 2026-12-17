@@ -6,6 +6,7 @@ import starlight from "@astrojs/starlight";
 import starlightLlmsTxt from "starlight-llms-txt";
 import starlightPageActions from "starlight-page-actions";
 import starlightPydocs, { pydocsSidebarGroup } from "starlight-pydocs";
+import starlightSidebarTopics from "starlight-sidebar-topics";
 import siteInput from "./docs/site/config";
 
 const site = /** @type {import("./src/site").SiteConfig} */ (siteInput);
@@ -19,11 +20,18 @@ const flexokiDark = flexoki("dark");
 const flexokiLight = flexoki("light");
 
 const plugins = [];
-const sidebar = [...(site.sidebar ?? [])];
+if (site.sidebarTopics && site.sidebar) {
+  throw new Error("Configure either sidebar or sidebarTopics in docs/site/config.ts.");
+}
+const sidebar = site.sidebarTopics ? undefined : [...(site.sidebar ?? [])];
+
+if (site.sidebarTopics) {
+  plugins.push(starlightSidebarTopics(site.sidebarTopics, site.sidebarTopicsOptions));
+}
 
 if (site.pydocs) {
   plugins.push(starlightPydocs(site.pydocs));
-  sidebar.push(pydocsSidebarGroup);
+  sidebar?.push(pydocsSidebarGroup);
 }
 
 // Site-wide llms.txt for the hand-written pages. The API pages are injected
