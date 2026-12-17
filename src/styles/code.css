@@ -22,6 +22,7 @@
     box-shadow: inset 0 0 0 1px var(--theme-stroke-weak);
     background-color: var(--sl-color-bg-inline-code);
     color: var(--theme-text-strong);
+    box-decoration-break: clone;
   }
 
   .sl-markdown-content a:not(:where(.not-content *)) > code {
