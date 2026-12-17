@@ -394,6 +394,11 @@
     color: var(--theme-text-strong);
   }
 
+  /* starlight-page-actions' "Copy Markdown" and "Open" row under the title. */
+  .theme-page-header .actions-container {
+    padding-top: 1rem;
+  }
+
   .theme-page-description {
     margin-top: 1rem;
     color: var(--theme-text-base);

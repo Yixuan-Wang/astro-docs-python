@@ -5,9 +5,14 @@
  *
  * The eyebrow reads `starlightRoute.sidebar` at render time, because
  * starlight-pydocs rewrites the sidebar in route middleware.
+ *
+ * The title itself comes through an alias set in `astro.config.mjs`:
+ * starlight-page-actions' title, which adds the Markdown buttons, or the
+ * default one when that plugin is off. Overriding PageTitle here would
+ * otherwise hide the buttons.
  */
 import type { StarlightRouteData } from "@astrojs/starlight/route-data";
-import Default from "@astrojs/starlight/components/PageTitle.astro";
+import Default from "virtual:engine/PageTitle.astro";
 
 type SidebarEntry = StarlightRouteData["sidebar"][number];
 

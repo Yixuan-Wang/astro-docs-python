@@ -1,6 +1,10 @@
 import type { SatteriProcessorOptions } from "@astrojs/markdown-satteri";
 import type { StarlightUserConfig } from "@astrojs/starlight/types";
 import type { StarlightPydocsOptions } from "starlight-pydocs";
+import type starlightLlmsTxt from "starlight-llms-txt";
+import type { PageActionsConfig } from "starlight-page-actions";
+
+export type LlmsTxtOptions = NonNullable<Parameters<typeof starlightLlmsTxt>[0]>;
 
 export interface SiteConfig {
   url?: string;
@@ -15,5 +19,16 @@ export interface SiteConfig {
   mdastPlugins?: SatteriProcessorOptions["mdastPlugins"];
   /** API-reference generation. Omit to disable. */
   pydocs?: StarlightPydocsOptions;
+  /**
+   * Site-wide `llms.txt`, `llms-full.txt` and `llms-small.txt`, merged over the
+   * engine defaults. Needs `url`. `false` turns them off.
+   */
+  llmsTxt?: LlmsTxtOptions | false;
+  /**
+   * "Copy Markdown" and "Open in…" buttons under each page title, merged over
+   * the engine defaults. `false` turns them off, and the `.md` copies of the
+   * hand-written pages with them.
+   */
+  pageActions?: PageActionsConfig | false;
   sidebar?: StarlightUserConfig["sidebar"];
 }

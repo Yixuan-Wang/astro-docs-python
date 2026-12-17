@@ -1,0 +1,19 @@
+---
+/**
+ * Advertises each hand-written page's Markdown twin, written by
+ * starlight-page-actions at `<path>.md`, so a crawler need not guess the
+ * convention. The API pages already carry their own tag from starlight-pydocs.
+ */
+import Default from "@astrojs/starlight/components/Head.astro";
+import { writtenPages } from "../lib/written-pages";
+
+// The home page's entry id is empty; page-actions writes it as `index.md`.
+const path = Astro.locals.starlightRoute.entry.id || "index";
+const markdown =
+  import.meta.env.ENGINE_PAGE_MARKDOWN && writtenPages.has(path)
+    ? `${import.meta.env.BASE_URL.replace(/\/$/, "")}/${path}.md`
+    : undefined;
+---
+
+<Default><slot /></Default>
+{markdown && <link rel="alternate" type="text/markdown" href={markdown} />}
