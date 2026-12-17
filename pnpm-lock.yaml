@@ -204,7 +204,7 @@ importers:
         version: 0.7.1(@astrojs/starlight@0.42.10(astro@7.4.7(@types/node@24.19.2)(yaml@2.9.1)))(@voidzero-dev/vite-plus-core@1.5.0(@types/node@24.19.2)(yaml@2.9.1))(astro@7.4.7(@types/node@24.19.2)(yaml@2.9.1))
       starlight-pydocs:
         specifier: github:Yixuan-Wang/starlight-pydocs#main&path:packages/starlight-pydocs
-        version: https://codeload.github.com/Yixuan-Wang/starlight-pydocs/tar.gz/94acdead557dfbc7996426da1a3fc45cc750db57#path:packages/starlight-pydocs(@astrojs/starlight@0.42.10(astro@7.4.7(@types/node@24.19.2)(yaml@2.9.1)))(astro@7.4.7(@types/node@24.19.2)(yaml@2.9.1))
+        version: https://codeload.github.com/Yixuan-Wang/starlight-pydocs/tar.gz/bfab99c473da8d2c94464ca50bcdcc94ce8a9c57#path:packages/starlight-pydocs(@astrojs/starlight@0.42.10(astro@7.4.7(@types/node@24.19.2)(yaml@2.9.1)))(astro@7.4.7(@types/node@24.19.2)(yaml@2.9.1))
       starlight-sidebar-topics:
         specifier: ^0.9.0
         version: 0.9.0(@astrojs/starlight@0.42.10(astro@7.4.7(@types/node@24.19.2)(yaml@2.9.1)))(astro@7.4.7(@types/node@24.19.2)(yaml@2.9.1))
@@ -2409,8 +2409,8 @@ packages:
       '@astrojs/starlight': '>=0.36.0'
       astro: '>=5.6.0'
 
-  starlight-pydocs@https://codeload.github.com/Yixuan-Wang/starlight-pydocs/tar.gz/94acdead557dfbc7996426da1a3fc45cc750db57#path:packages/starlight-pydocs:
-    resolution: {gitHosted: true, integrity: sha512-kVz8cLFL+DwsKF+mPzdGpOtTjFaKv/DGobqoZKnqNiWlEWyvLyfVJmjO7rx1O3RbfuuTvrcl8nk9AuuOqN/9eg==, path: packages/starlight-pydocs, tarball: https://codeload.github.com/Yixuan-Wang/starlight-pydocs/tar.gz/94acdead557dfbc7996426da1a3fc45cc750db57}
+  starlight-pydocs@https://codeload.github.com/Yixuan-Wang/starlight-pydocs/tar.gz/bfab99c473da8d2c94464ca50bcdcc94ce8a9c57#path:packages/starlight-pydocs:
+    resolution: {gitHosted: true, integrity: sha512-zz1yuICmsY11LZvGkQ49mOegSoJfrCSVLoZM7jGlg6a0H6ggfmFcA/Iia2KoYlghZvyX03h3Ntv1mkXCQR4LJw==, path: packages/starlight-pydocs, tarball: https://codeload.github.com/Yixuan-Wang/starlight-pydocs/tar.gz/bfab99c473da8d2c94464ca50bcdcc94ce8a9c57}
     version: 0.5.1
     engines: {node: '>=22.12.0'}
     peerDependencies:
@@ -5045,7 +5045,7 @@ snapshots:
     transitivePeerDependencies:
       - vite
 
-  starlight-pydocs@https://codeload.github.com/Yixuan-Wang/starlight-pydocs/tar.gz/94acdead557dfbc7996426da1a3fc45cc750db57#path:packages/starlight-pydocs(@astrojs/starlight@0.42.10(astro@7.4.7(@types/node@24.19.2)(yaml@2.9.1)))(astro@7.4.7(@types/node@24.19.2)(yaml@2.9.1)):
+  starlight-pydocs@https://codeload.github.com/Yixuan-Wang/starlight-pydocs/tar.gz/bfab99c473da8d2c94464ca50bcdcc94ce8a9c57#path:packages/starlight-pydocs(@astrojs/starlight@0.42.10(astro@7.4.7(@types/node@24.19.2)(yaml@2.9.1)))(astro@7.4.7(@types/node@24.19.2)(yaml@2.9.1)):
     dependencies:
       astro: 7.4.7(@types/node@24.19.2)(yaml@2.9.1)
       shiki: 4.6.0
