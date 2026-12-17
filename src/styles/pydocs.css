@@ -16,8 +16,7 @@
     --pyd-tip: var(--sl-color-green-high);
     --pyd-tip-low: var(--sl-color-green-low);
     --pyd-accent-low: var(--theme-accent-soft-strong);
-    /* The fragment-target bar and flash follow the accent, like the TOC marker.
-       `--pyd-target-low` is mixed from this on the same element, so it follows too. */
+    /* The fragment-target bar follows the accent, like the TOC marker. */
     --pyd-target: var(--sl-color-accent);
   }
 
