@@ -1,0 +1,184 @@
+/*
+ * Palette: Flexoki (https://stephango.com/flexoki, MIT, © Steph Ango) laid out
+ * on the Mintlify "mint" surface ladder.
+ *
+ * Starlight's colour tokens are contrast tokens: `--sl-color-white` is the
+ * strongest text and `--sl-color-black` the page, in both schemes. As in
+ * Starlight, `:root` holds the dark values and `[data-theme='light']` the light
+ * ones.
+ *
+ * Accent: the three `--sl-color-accent*` values below are the only accent
+ * colours in the engine. Everything else derives from them (directly, through
+ * Starlight's `--sl-color-text-accent`, or through the `--theme-accent-*`
+ * mixes at the bottom), so a package that sets the three in `@layer this`
+ * re-brands every accent-coloured element.
+ */
+@layer theme {
+  /* ------------------------------------------------------------- dark ---- */
+  :root {
+    /* Accent default: Flexoki cyan 850 / 400 / 150. */
+    --sl-color-accent-low: #143f3c;
+    --sl-color-accent: #3aa99f;
+    --sl-color-accent-high: #a2dece;
+
+    /* Flexoki base scale on Starlight's grays. */
+    --sl-color-white: #f2f0e5; /* base-50 */
+    --sl-color-gray-1: #e6e4d9; /* base-100 */
+    --sl-color-gray-2: #cecdc3; /* base-200, body text */
+    --sl-color-gray-3: #878580; /* base-500, muted text */
+    --sl-color-gray-4: #575653; /* base-700 */
+    --sl-color-gray-5: #343331; /* base-850, borders */
+    --sl-color-gray-6: #1c1b1a; /* base-950, surfaces */
+    --sl-color-black: #100f0f; /* black, page */
+
+    /* Hues: Flexoki 900 / 400 / 200. */
+    --sl-color-blue-low: #12253b;
+    --sl-color-blue: #4385be;
+    --sl-color-blue-high: #92bfdb;
+    --sl-color-green-low: #252d09;
+    --sl-color-green: #879a39;
+    --sl-color-green-high: #bec97e;
+    --sl-color-orange-low: #40200d;
+    --sl-color-orange: #da702c;
+    --sl-color-orange-high: #f9ae77;
+    --sl-color-red-low: #3e1715;
+    --sl-color-red: #d14d41;
+    --sl-color-red-high: #f89a8a;
+    --sl-color-purple-low: #261c39;
+    --sl-color-purple: #8b7ec8;
+    --sl-color-purple-high: #c4b9e0;
+
+    /* Mint surface ladder. The page is Flexoki black, so the "sunken" code
+       tray is one step lighter than the page, as in Flexoki's own bg-2. */
+    --theme-surface-raised: #1c1b1a; /* base-950: cards, kbd */
+    --theme-surface-input: #282726; /* base-900: search, inline code, buttons */
+    --theme-surface-sunken: #1c1b1a; /* base-950: code tray, details */
+
+    --theme-stroke-weak: #1c1b1a; /* base-950: header rule, TOC track */
+    --theme-stroke-base: #282726; /* base-900: table rules, hr */
+    --theme-stroke-strong: #403e3c; /* base-800: blockquote bar */
+
+    --theme-icon-base: #6f6e69; /* base-600 */
+    --theme-icon-weak: #575653; /* base-700: bullets, arrows */
+    --theme-icon-weaker: #403e3c; /* base-800: chevrons */
+
+    --theme-hover: rgb(255 252 240 / 3%);
+    --theme-hover-strong: rgb(255 252 240 / 5%);
+
+    /* Mint's hairline ring for raised controls: drop + 0.5px outline + inner highlight. */
+    --theme-ring:
+      0 1px 2px 0.5px rgb(0 0 0 / 40%), 0 0 0 0.5px rgb(0 0 0 / 16%),
+      inset 0 0 0 0.5px rgb(255 252 240 / 16%);
+    --theme-shadow-popover:
+      0 4px 2px -1px rgb(0 0 0 / 20%), 0 8px 4px -2px rgb(0 0 0 / 12%),
+      0 16px 8px -4px rgb(0 0 0 / 12%);
+
+    --sl-color-backdrop-overlay: color-mix(in srgb, #100f0f 66%, transparent);
+  }
+
+  /* ------------------------------------------------------------ light ---- */
+  :root[data-theme="light"] {
+    /* Accent default: Flexoki cyan 50 / 700 / 800 (700 is 6.0:1 on paper). */
+    --sl-color-accent-low: #ddf1e4;
+    --sl-color-accent: #1c6c66;
+    --sl-color-accent-high: #164f4a;
+
+    --sl-color-white: #100f0f; /* black, headings */
+    --sl-color-gray-1: #282726; /* base-900 */
+    --sl-color-gray-2: #403e3c; /* base-800, body text */
+    --sl-color-gray-3: #6f6e69; /* base-600, muted text */
+    --sl-color-gray-4: #878580; /* base-500 */
+    --sl-color-gray-5: #cecdc3; /* base-200, borders */
+    --sl-color-gray-6: #e6e4d9; /* base-100, surfaces */
+    --sl-color-gray-7: #f2f0e5; /* base-50 */
+    --sl-color-black: #fffcf0; /* paper, page */
+
+    /* Hues: Flexoki 50 / 400 / 700. */
+    --sl-color-blue-low: #e1eceb;
+    --sl-color-blue: #4385be;
+    --sl-color-blue-high: #1a4f8c;
+    --sl-color-green-low: #edeecf;
+    --sl-color-green: #879a39;
+    --sl-color-green-high: #536907;
+    --sl-color-orange-low: #ffe7ce;
+    --sl-color-orange: #da702c;
+    --sl-color-orange-high: #9d4310;
+    --sl-color-red-low: #ffe1d5;
+    --sl-color-red: #d14d41;
+    --sl-color-red-high: #942822;
+    --sl-color-purple-low: #f0eaec;
+    --sl-color-purple: #8b7ec8;
+    --sl-color-purple-high: #4f3685;
+
+    /* Raised surfaces sit a touch above paper, as mint's white sits above its off-white page. */
+    --theme-surface-raised: color-mix(in srgb, #fffcf0 50%, #fff);
+    --theme-surface-input: color-mix(in srgb, #fffcf0 35%, #fff);
+    --theme-surface-sunken: #f2f0e5; /* base-50 */
+
+    --theme-stroke-weak: #f2f0e5; /* base-50 */
+    --theme-stroke-base: #e6e4d9; /* base-100 */
+    --theme-stroke-strong: #cecdc3; /* base-200 */
+
+    --theme-icon-base: #878580; /* base-500 */
+    --theme-icon-weak: #b7b5ac; /* base-300 */
+    --theme-icon-weaker: #dad8ce; /* base-150 */
+
+    --theme-hover: rgb(16 15 15 / 2.5%);
+    --theme-hover-strong: rgb(16 15 15 / 5%);
+
+    --theme-ring:
+      0 1px 2px -0.5px rgb(16 15 15 / 12%), 0 0 0 0.5px rgb(16 15 15 / 16%),
+      inset 0 0 0 0.5px rgb(255 255 255 / 80%);
+    --theme-shadow-popover:
+      0 4px 2px -1px rgb(16 15 15 / 5%), 0 8px 4px -2px rgb(16 15 15 / 2%),
+      0 16px 8px -4px rgb(16 15 15 / 2%);
+
+    --sl-color-backdrop-overlay: color-mix(in srgb, #575653 66%, transparent);
+  }
+
+  /* --------------------------------------------- derived (both schemes) ---- */
+  /* Declared on :root, the element the downstream override targets, so the
+     mixes recompute from whatever accent wins the cascade. */
+  :root {
+    --theme-text-strong: var(--sl-color-white);
+    --theme-text-base: var(--sl-color-gray-2);
+    --theme-text-weak: var(--sl-color-gray-3);
+
+    --sl-color-bg-nav: var(--sl-color-black);
+    --sl-color-bg-sidebar: var(--sl-color-black);
+    --sl-color-bg-inline-code: var(--theme-surface-input);
+    --sl-color-hairline-shade: var(--theme-stroke-weak);
+    --sl-color-hairline: var(--theme-stroke-base);
+    --sl-color-hairline-light: var(--theme-stroke-base);
+
+    /* Accent text on the page: mint uses its brand colour itself in both schemes. */
+    --theme-accent-text: var(--sl-color-accent);
+    --theme-accent-soft: color-mix(in oklab, var(--sl-color-accent) 8%, transparent);
+    --theme-accent-soft-strong: color-mix(in oklab, var(--sl-color-accent) 14%, transparent);
+    /* Underlines follow the link's own colour, so a link recoloured downstream
+     * (e.g. apfel's `.ref`) keeps a matching underline. */
+    --theme-link-stroke: color-mix(in oklab, currentColor 35%, transparent);
+    --theme-selection: color-mix(in oklab, var(--sl-color-accent) 22%, transparent);
+    --theme-focus-ring: color-mix(in oklab, var(--sl-color-accent) 70%, transparent);
+
+    /* Badges: tinted chips, no outline. */
+    --sl-badge-default-bg: var(--theme-accent-soft-strong);
+    --sl-badge-default-border: transparent;
+    --sl-badge-default-text: var(--theme-accent-text);
+    --sl-badge-note-bg: color-mix(in oklab, var(--sl-color-blue) 16%, transparent);
+    --sl-badge-note-border: transparent;
+    --sl-badge-note-text: var(--sl-color-blue-high);
+    --sl-badge-tip-bg: color-mix(in oklab, var(--sl-color-purple) 16%, transparent);
+    --sl-badge-tip-border: transparent;
+    --sl-badge-tip-text: var(--sl-color-purple-high);
+    --sl-badge-success-bg: color-mix(in oklab, var(--sl-color-green) 16%, transparent);
+    --sl-badge-success-border: transparent;
+    --sl-badge-success-text: var(--sl-color-green-high);
+    --sl-badge-caution-bg: color-mix(in oklab, var(--sl-color-orange) 16%, transparent);
+    --sl-badge-caution-border: transparent;
+    --sl-badge-caution-text: var(--sl-color-orange-high);
+    --sl-badge-danger-bg: color-mix(in oklab, var(--sl-color-red) 16%, transparent);
+    --sl-badge-danger-border: transparent;
+    --sl-badge-danger-text: var(--sl-color-red-high);
+  }
+}

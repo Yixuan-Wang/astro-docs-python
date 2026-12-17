@@ -1,9 +1,32 @@
 /*
- * `theme` sits between Starlight and starlight-pydocs: it beats Starlight's own
- * content styles, while the API reference's resets (code names, signatures,
- * parameter rows) still win over it with no exceptions in the selectors. This
- * statement must load before starlight-pydocs' stylesheet, which declares only
- * `starlight.*` and `starlight-pydocs`.
+ * Engine theme entry point. It must stay the first `customCss` entry.
+ *
+ * Layer contract, lowest to highest priority:
+ *
+ *   starlight  <  theme  <  starlight-pydocs  <  overrides  <  this  <  unlayered
+ *
+ * - `theme`: the engine's look (palette, layout, prose). It beats Starlight's own
+ *   styles with plain class selectors, while the API reference's resets (code
+ *   names, signatures, parameter rows) still win over it.
+ * - `starlight-pydocs`: the API reference stylesheet. Its `--pyd-*` tokens are
+ *   declared on `:root` in this layer, so the engine re-points them in
+ *   `overrides`, never in `theme`.
+ * - `overrides`: engine settings that must beat starlight-pydocs (fonts, tokens).
+ * - `this`: reserved for the downstream package (`site.styles`).
+ *
+ * This statement must load before starlight-pydocs' stylesheet, which declares
+ * only `starlight.*` and `starlight-pydocs`.
+ *
+ * Branding contract: a package re-brands the site by setting only
+ * `--sl-color-accent-low`, `--sl-color-accent` and `--sl-color-accent-high` on
+ * `:root` (light) and `:root[data-theme="dark"]` in `@layer this`. The defaults
+ * (Flexoki cyan) live in `palette.css`. Every other accent-coloured rule derives
+ * from those three variables, never from a literal colour.
+ *
+ * The rest of the theme is split by concern: palette.css (colours and tokens),
+ * layout.css (header, sidebars, page header, footer), content.css (prose and
+ * content components), code.css (inline code and Expressive Code blocks) and
+ * pydocs.css (API reference tokens).
  */
 @layer starlight, theme, starlight-pydocs, overrides, this;
 
@@ -15,57 +38,20 @@
 }
 
 @layer theme {
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
   a {
     transition: color 125ms;
   }
 
-  /* Tinted asides without the thick side bar. */
-  .starlight-aside {
-    border-inline-start: none;
-    border-radius: 0.25rem;
+  ::selection {
+    background-color: var(--theme-selection);
   }
 
-  .pagination-links {
-    font-size: var(--sl-text-xs);
-
-    .link-title {
-      font-size: var(--sl-text-base);
-    }
-  }
-
-  .site-title img {
-    height: 1em;
-  }
-
-  /* Links keep their underline: colour alone does not mark them in prose. */
-  .sl-markdown-content a {
-    color: var(--sl-color-accent);
-    word-break: break-word;
-
-    code {
-      transition: background-color 125ms;
-    }
-
-    &:hover {
-      color: var(--sl-color-accent-high);
-
-      code {
-        background-color: var(--sl-color-accent-low);
-      }
-    }
-  }
-
-  .sl-markdown-content :is(code, kbd) {
-    font-variant-ligatures: discretionary-ligatures;
-  }
-
-  /* Inline code only: code inside a block takes the block's padding. */
-  .sl-markdown-content :not(pre) > code:not(:where(.not-content *)) {
-    border-radius: 0.25rem;
-    padding: 0.125rem 0.25rem;
-  }
-
-  .sl-markdown-content pre:not(:where(.not-content *)) {
-    border-radius: 0.25rem;
+  :focus-visible {
+    outline-color: var(--theme-focus-ring);
   }
 }

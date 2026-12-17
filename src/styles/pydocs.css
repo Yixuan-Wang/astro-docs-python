@@ -1,0 +1,43 @@
+/*
+ * starlight-pydocs tokens for the mint theme. Its tokens are declared in
+ * `@layer starlight-pydocs`, above `theme`, so they are re-pointed here in
+ * `overrides`. Every value is a Starlight or theme token, so the downstream
+ * accent still flows through.
+ */
+@layer overrides {
+  :root,
+  :root[data-theme="dark"],
+  :root[data-theme="light"] {
+    /* Signatures sit in the same sunken tray as code blocks. */
+    --pyd-surface: var(--theme-surface-sunken);
+    --pyd-border: var(--theme-stroke-base);
+    --pyd-radius: var(--theme-radius);
+    /* Tip asides are green, matching the Starlight aside remap in content.css. */
+    --pyd-tip: var(--sl-color-green-high);
+    --pyd-tip-low: var(--sl-color-green-low);
+    --pyd-accent-low: var(--theme-accent-soft-strong);
+    /* The fragment-target bar and flash follow the accent, like the TOC marker.
+       `--pyd-target-low` is mixed from this on the same element, so it follows too. */
+    --pyd-target: var(--sl-color-accent);
+  }
+
+  /* Starlight-mode asides already follow content.css; this only covers the
+     vanilla `.pyd-aside` markup. */
+  .pyd-aside {
+    border-radius: var(--theme-radius);
+  }
+
+  .pyd-search-input {
+    border-color: transparent;
+    border-radius: var(--theme-radius);
+    background: var(--theme-surface-input);
+    box-shadow: var(--theme-ring);
+  }
+
+  .pyd-search-results {
+    border-color: transparent;
+    border-radius: 0.5rem;
+    background: var(--theme-surface-raised);
+    box-shadow: var(--theme-ring), var(--theme-shadow-popover);
+  }
+}

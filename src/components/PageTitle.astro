@@ -1,0 +1,42 @@
+---
+/**
+ * Mint-style page header: the current sidebar group as a small eyebrow, the
+ * default Starlight title, and the page description underneath.
+ *
+ * The eyebrow reads `starlightRoute.sidebar` at render time, because
+ * starlight-pydocs rewrites the sidebar in route middleware.
+ */
+import type { StarlightRouteData } from "@astrojs/starlight/route-data";
+import Default from "@astrojs/starlight/components/PageTitle.astro";
+
+type SidebarEntry = StarlightRouteData["sidebar"][number];
+
+const { entry, sidebar } = Astro.locals.starlightRoute;
+
+/** Labels of the groups that lead to the current page, outermost first. */
+function currentTrail(entries: SidebarEntry[], trail: string[] = []): string[] | undefined {
+  for (const item of entries) {
+    if (item.type === "link") {
+      if (item.isCurrent) return trail;
+    } else {
+      const found = currentTrail(item.entries, [...trail, item.label]);
+      if (found) return found;
+    }
+  }
+  return undefined;
+}
+
+const eyebrow = currentTrail(sidebar)?.at(-1);
+
+// Pages rendered through <StarlightPage> (the API reference) have no Markdown
+// body and already open with their summary, which is also their description.
+const description = entry.body ? entry.data.description : undefined;
+---
+
+<div class="theme-page-header">
+  <div class="theme-page-heading">
+    {eyebrow && <div class="theme-page-eyebrow">{eyebrow}</div>}
+    <Default />
+  </div>
+  {description && <p class="theme-page-description">{description}</p>}
+</div>

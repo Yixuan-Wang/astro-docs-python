@@ -1,0 +1,265 @@
+/*
+ * Prose and content components after Mintlify's "mint" theme: strong
+ * headings, ink links with a faintly accent-tinted underline, flat tinted
+ * callouts and minimal tables.
+ *
+ * Only colours, weights, borders and radii change here: Starlight's own type
+ * sizes, line heights and spacing apply throughout.
+ */
+@layer theme {
+  .sl-markdown-content {
+    color: var(--theme-text-base);
+  }
+
+  /* --------------------------------------------------------- headings ---- */
+  .sl-markdown-content :is(h1, h2, h3, h4, h5, h6):not(:where(.not-content *)) {
+    color: var(--theme-text-strong);
+    font-weight: 600;
+  }
+
+  .sl-markdown-content :is(h5, h6):not(:where(.not-content *)) {
+    font-weight: 500;
+  }
+
+  .sl-markdown-content .sl-anchor-link {
+    color: var(--theme-icon-base);
+    text-decoration: none;
+  }
+
+  .sl-markdown-content :is(strong, b):not(:where(.not-content *)) {
+    font-weight: 600;
+    color: var(--theme-text-strong);
+  }
+
+  /* ----------------------------------------------------------- links ---- */
+  .sl-markdown-content a:not(.sl-anchor-link, :where(.not-content *)) {
+    color: var(--theme-text-strong);
+    text-decoration-line: underline;
+    text-decoration-color: var(--theme-link-stroke);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+    overflow-wrap: break-word;
+    transition:
+      color 125ms,
+      text-decoration-color 125ms;
+  }
+
+  .sl-markdown-content a:hover:not(:where(.not-content *)) {
+    color: var(--sl-color-accent);
+    text-decoration-color: currentColor;
+  }
+
+  /* ----------------------------------------------------------- lists ---- */
+  .sl-markdown-content ul:not(:where(.not-content *)) > li::marker {
+    color: var(--theme-icon-weak);
+  }
+
+  .sl-markdown-content ol:not(:where(.not-content *)) > li::marker {
+    font-family: var(--__sl-font-mono);
+    font-weight: 500;
+    color: var(--theme-text-weak);
+  }
+
+  /* ------------------------------------------- quote, rule, details ---- */
+  .sl-markdown-content blockquote:not(:where(.not-content *)) {
+    border-inline-start: 2px solid var(--theme-stroke-strong);
+    color: var(--theme-text-strong);
+  }
+
+  .sl-markdown-content hr:not(:where(.not-content *)) {
+    border: 0;
+    border-top: 1px solid var(--theme-stroke-base);
+  }
+
+  /* Mint accordion: a sunken block instead of a side rule. */
+  .sl-markdown-content details:not(.pyd-inherited, :where(.not-content *)) {
+    border-color: transparent;
+    border-radius: var(--theme-radius);
+    background-color: var(--theme-surface-sunken);
+  }
+
+  .sl-markdown-content details:not(.pyd-inherited, :where(.not-content *)) > summary {
+    border-radius: var(--theme-radius);
+    font-weight: 400;
+    color: var(--theme-text-strong);
+    transition: background-color 125ms;
+  }
+
+  .sl-markdown-content details:not(.pyd-inherited, :where(.not-content *)) > summary:hover {
+    background-color: var(--theme-hover-strong);
+  }
+
+  .sl-markdown-content details:not(.pyd-inherited, :where(.not-content *)) > summary::before {
+    background-color: var(--theme-icon-base);
+  }
+
+  /* ---------------------------------------------------------- tables ---- */
+  /* Mint's minimal table: hairline rows and muted cell text. The
+     API reference's own tables keep their look. */
+  .sl-markdown-content :where(table:not(.pyd-params, .pyd-summary-table)) :is(th, td) {
+    border-bottom: 1px solid var(--theme-stroke-base);
+  }
+
+  .sl-markdown-content :where(table:not(.pyd-params, .pyd-summary-table)) td {
+    color: var(--theme-text-weak);
+  }
+
+  .sl-markdown-content :where(table:not(.pyd-params, .pyd-summary-table)) th {
+    font-weight: 400;
+    color: var(--theme-text-base);
+  }
+
+  /* -------------------------------------------------------- callouts ---- */
+  /* Flat tint plus a same-tint ring, no side bar, ink-coloured text. */
+  .starlight-aside {
+    --theme-aside-tint: color-mix(in oklab, var(--sl-color-asides-border) 12%, transparent);
+    border: 0;
+    border-radius: var(--theme-radius);
+    background-color: var(--theme-aside-tint);
+    box-shadow: inset 0 0 0 1px var(--theme-aside-tint);
+    color: var(--sl-color-asides-text-accent);
+  }
+
+  /* Tip follows Mintlify's semantics (green), not Starlight's purple. */
+  .starlight-aside--tip {
+    --sl-color-asides-text-accent: var(--sl-color-green-high);
+    --sl-color-asides-border: var(--sl-color-green);
+  }
+
+  .starlight-aside__title {
+    font-weight: 500;
+    color: inherit;
+  }
+
+  .starlight-aside__icon {
+    color: var(--sl-color-asides-border);
+  }
+
+  .sl-markdown-content .starlight-aside a:not(:where(.not-content *)) {
+    color: inherit;
+    text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+  }
+
+  .sl-markdown-content .starlight-aside a:hover:not(:where(.not-content *)) {
+    text-decoration-color: currentColor;
+  }
+
+  /* --------------------------------------------- hero and link buttons ---- */
+  .hero h1 {
+    color: var(--theme-text-strong);
+  }
+
+  .hero .tagline {
+    color: var(--theme-text-base);
+  }
+
+  .sl-link-button {
+    border-radius: var(--theme-radius);
+    font-weight: 500;
+    transition:
+      background-color 125ms,
+      color 125ms;
+  }
+
+  .sl-link-button.primary {
+    border-color: transparent;
+    background-color: var(--sl-color-accent);
+    color: var(--sl-color-black);
+    box-shadow:
+      0 1px 2px -0.5px rgb(0 0 0 / 12%),
+      0 0 0 0.5px color-mix(in oklab, var(--sl-color-accent) 70%, var(--sl-color-white));
+  }
+
+  .sl-link-button.primary:hover {
+    background-color: color-mix(in oklab, var(--sl-color-accent) 88%, var(--sl-color-white));
+    color: var(--sl-color-black);
+  }
+
+  .sl-link-button.secondary {
+    border-color: transparent;
+    background-color: var(--theme-surface-input);
+    color: var(--theme-text-strong);
+    box-shadow: var(--theme-ring);
+  }
+
+  .sl-link-button.minimal {
+    background-color: transparent;
+    color: var(--theme-text-base);
+  }
+
+  .sl-link-button:is(.secondary, .minimal):hover {
+    background-color: var(--theme-hover-strong);
+    color: var(--theme-text-strong);
+  }
+
+  /* ---------------------------------------- cards, tabs, steps, badges ---- */
+  .card,
+  .sl-link-card {
+    border-color: transparent;
+    border-radius: 0.5rem;
+    background-color: var(--theme-surface-raised);
+    box-shadow: var(--theme-ring);
+  }
+
+  .card .icon {
+    border-color: transparent;
+    background: none;
+    color: var(--theme-accent-text);
+  }
+
+  .card .title {
+    font-weight: 500;
+    color: var(--theme-text-base);
+  }
+
+  .sl-link-card:hover {
+    border-color: transparent;
+    background-color: color-mix(in oklab, var(--theme-surface-raised), var(--sl-color-white) 3%);
+  }
+
+  .sl-link-card .title {
+    font-weight: 500;
+    color: var(--theme-text-base);
+  }
+
+  .sl-link-card .description {
+    color: var(--theme-text-weak);
+  }
+
+  /* Tabs: underline variant with a neutral 1px indicator. */
+  starlight-tabs [role="tablist"] {
+    border-bottom-color: transparent;
+  }
+
+  starlight-tabs .tab > [role="tab"] {
+    --sl-tab-color-border: transparent;
+    box-shadow: 0 1px 0 var(--sl-tab-color-border);
+    font-weight: 500;
+    color: var(--theme-text-weak);
+  }
+
+  starlight-tabs .tab [role="tab"][aria-selected="true"] {
+    --sl-tab-color-border: var(--theme-text-strong);
+    font-weight: 500;
+    color: var(--theme-text-strong);
+  }
+
+  /* Steps: rounded-square numbers in mono, joined by a hairline. */
+  .sl-steps > li::before {
+    border-radius: 3px;
+    background-color: var(--theme-hover-strong);
+    box-shadow: none;
+    font-family: var(--__sl-font-mono);
+    font-weight: 500;
+    color: var(--theme-text-base);
+  }
+
+  .sl-steps > li::after {
+    background-color: var(--theme-stroke-base);
+  }
+
+  .sl-badge {
+    font-family: var(--__sl-font);
+    font-weight: 500;
+  }
+}

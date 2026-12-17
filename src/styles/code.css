@@ -1,0 +1,106 @@
+/*
+ * Code after Mintlify's "mint" theme.
+ *
+ * - Inline code: a small raised chip with a hairline border.
+ * - Blocks (Expressive Code): a sunken tray behind a page-coloured card with a
+ *   hairline ring. The tray shows only behind a title or terminal header; it
+ *   adds no padding, so code keeps Expressive Code's own size, line height
+ *   and padding.
+ *
+ * Syntax colours come from Flexoki's VS Code themes (see astro.config.mjs).
+ */
+@layer theme {
+  .sl-markdown-content :is(code, kbd) {
+    font-variant-ligatures: discretionary-ligatures;
+  }
+
+  /* Inline code only: code inside a block takes the block's type. */
+  .sl-markdown-content :not(pre) > code:not(:where(.not-content *)) {
+    padding: 0.125rem 0.25rem;
+    border-radius: 0.25rem;
+    /* The hairline is a ring, not a border, so the chip keeps its size. */
+    box-shadow: inset 0 0 0 1px var(--theme-stroke-weak);
+    background-color: var(--sl-color-bg-inline-code);
+    color: var(--theme-text-strong);
+  }
+
+  .sl-markdown-content a:not(:where(.not-content *)) > code {
+    color: inherit;
+  }
+
+  .sl-markdown-content .starlight-aside :not(pre) > code:not(:where(.not-content *)) {
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--sl-color-asides-border) 20%, transparent);
+    background-color: color-mix(in oklab, var(--sl-color-asides-border) 10%, transparent);
+    color: inherit;
+  }
+
+  /* Plain `pre` blocks outside Expressive Code (rare in Starlight). */
+  .sl-markdown-content pre:not(.pyd-signature, :where(.expressive-code *, .not-content *)) {
+    border-color: transparent;
+    border-radius: 0.5rem;
+    background-color: var(--theme-surface-sunken);
+  }
+
+  /* ------------------------------------------------- Expressive Code ---- */
+  .expressive-code {
+    --ec-codeFontWg: 400;
+    --ec-frm-edBg: var(--sl-color-black);
+    --ec-frm-trmBg: var(--sl-color-black);
+    --ec-frm-inlBtnFg: var(--theme-text-base);
+    --ec-frm-inlBtnBg: var(--theme-text-base);
+    --ec-frm-inlBtnBgHoverOrFocusOpa: 0.08;
+    --ec-frm-inlBtnBgActOpa: 0.14;
+    --ec-gtrFg: var(--theme-text-weak);
+    /* Highlighted lines: a faint accent wash with an accent edge. */
+    --ec-tm-markBg: color-mix(in oklab, var(--sl-color-accent) 7%, transparent);
+    --ec-tm-markBrdCol: color-mix(in oklab, var(--sl-color-accent) 70%, transparent);
+    --ec-focusBrd: var(--theme-focus-ring);
+  }
+
+  /* The tray: visible only behind the header row of titled blocks. */
+  .expressive-code .frame {
+    border-radius: var(--theme-radius);
+    background-color: var(--theme-surface-sunken);
+    box-shadow: none;
+  }
+
+  .expressive-code .frame:is(.has-title, .is-terminal) .header {
+    border-color: transparent;
+    background: none;
+    font-weight: 400;
+    color: var(--theme-text-weak);
+  }
+
+  .expressive-code .frame .header::before,
+  .expressive-code .frame .header::after,
+  .expressive-code .frame .header .title::after {
+    display: none;
+  }
+
+  .expressive-code .frame .header .title {
+    border-color: transparent;
+    background: none;
+    font-family: var(--__sl-font);
+    color: var(--theme-text-weak);
+  }
+
+  /* The card: page colour, hairline ring instead of a border. */
+  .expressive-code .frame pre,
+  .expressive-code .frame:is(.has-title, .is-terminal) pre {
+    border-color: transparent;
+    border-radius: var(--theme-radius);
+    box-shadow: var(--theme-ring);
+  }
+
+  /* Copy: a ghost button, always visible. */
+  .expressive-code .copy button,
+  .expressive-code .frame:hover .copy button:not(:hover) {
+    border-radius: var(--theme-radius);
+    background: transparent;
+    opacity: 1;
+  }
+
+  .expressive-code .copy button::before {
+    display: none;
+  }
+}
