@@ -285,10 +285,6 @@
   }
 
   .sidebar-content .caret {
-    color: var(--theme-icon-weaker);
-  }
-
-  .sidebar-content ul ul summary .caret {
     color: var(--theme-icon-base);
   }
 

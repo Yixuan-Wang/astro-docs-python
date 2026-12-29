@@ -32,8 +32,8 @@
 
 @layer overrides {
   :root {
-    --sl-font: "IBM Plex Sans", sans-serif;
-    --sl-font-mono: "JetBrains Mono", monospace;
+    --sl-font: "IBM Plex Sans Variable", sans-serif;
+    --sl-font-mono: "JetBrains Mono Variable", monospace;
   }
 }
 

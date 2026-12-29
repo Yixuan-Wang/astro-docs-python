@@ -32,7 +32,7 @@
   }
 
   /* ----------------------------------------------------------- links ---- */
-  .sl-markdown-content a:not(.sl-anchor-link, :where(.not-content *)) {
+  .sl-markdown-content a:not(.sl-anchor-link, :where(.not-content, .not-content *)) {
     color: var(--theme-text-strong);
     text-decoration-line: underline;
     text-decoration-color: var(--theme-link-stroke);
@@ -44,7 +44,7 @@
       text-decoration-color 125ms;
   }
 
-  .sl-markdown-content a:hover:not(:where(.not-content *)) {
+  .sl-markdown-content a:hover:not(:where(.not-content, .not-content *)) {
     color: var(--sl-color-accent);
     text-decoration-color: currentColor;
   }
@@ -135,12 +135,12 @@
     color: var(--sl-color-asides-border);
   }
 
-  .sl-markdown-content .starlight-aside a:not(:where(.not-content *)) {
+  .sl-markdown-content .starlight-aside a:not(:where(.not-content, .not-content *)) {
     color: inherit;
     text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
   }
 
-  .sl-markdown-content .starlight-aside a:hover:not(:where(.not-content *)) {
+  .sl-markdown-content .starlight-aside a:hover:not(:where(.not-content, .not-content *)) {
     text-decoration-color: currentColor;
   }
 
@@ -183,6 +183,7 @@
   }
 
   .sl-link-button.minimal {
+    padding-inline: 0.875rem;
     background-color: transparent;
     color: var(--theme-text-base);
   }
