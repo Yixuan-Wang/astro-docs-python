@@ -29,9 +29,9 @@ export interface SiteConfig {
    */
   llmsTxt?: LlmsTxtOptions | false;
   /**
-   * "Copy Markdown" and "Open in…" buttons under each page title, merged over
-   * the engine defaults. `false` turns them off, and the `.md` copies of the
-   * hand-written pages with them.
+   * Defaults to "Copy Markdown" and "Open" → "View in Markdown" under each
+   * page title. Sites can opt into external actions via `actions`. Set
+   * `pageActions` to `false` to disable the controls and hand-written `.md` copies.
    */
   pageActions?: PageActionsConfig | false;
   /** Replaces sidebar. Include pydocsSidebarGroup in the desired topic for API pages. */

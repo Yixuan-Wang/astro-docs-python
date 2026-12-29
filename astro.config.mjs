@@ -55,7 +55,7 @@ if (site.llmsTxt !== false && site.url) {
   );
 }
 
-// "Copy Markdown" and "Open in…" under the page title. The buttons fetch
+// "Copy Markdown" and "View in Markdown" under the page title. The buttons fetch
 // `<pathname>.md`: this plugin writes those for the hand-written pages and
 // starlight-pydocs serves them for the API pages. `baseUrl` stays unset, or
 // this plugin writes its own llms.txt over starlight-llms-txt's.
@@ -67,7 +67,14 @@ if (site.pageActions !== false) {
       position: "page-title",
       prompt: `Read {url}, from the documentation for ${about.join(": ")}. I want to ask questions about it.`,
       ...site.pageActions,
-      actions: { cursor: true, githubCopilot: true, ...site.pageActions?.actions },
+      actions: {
+        chatgpt: false,
+        claude: false,
+        cursor: false,
+        githubCopilot: false,
+        markdown: true,
+        ...site.pageActions?.actions,
+      },
     }),
   );
 }
